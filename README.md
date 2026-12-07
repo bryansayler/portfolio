@@ -1,4 +1,4 @@
-# Bryan Sayler | Quirk production case studies
+# Bryan Sayler | Quirk: Proof, Methods, and Frameworks for Human-Directed AI Production
 
 **Human creative direction · AI implementation · Production evaluation**
 
@@ -14,6 +14,8 @@ The projects below are selected case studies, not claims of commercial deploymen
 | 02 — Creative direction that survives a handoff | Creative control, reusable instructions, evaluation | Observed written handoff; performance untested |
 | 03 — Making creative assets portable | Integrity, versioning, interoperability | Partial transfer verified; second-host roundtrip blocked |
 | 04 — Designing an evaluation people can play | Interaction design, motion, evaluation design | Implemented browser prototype; human trial not established |
+
+**Evidence-status terms.** *Merged*: a change was accepted into its repository, with recorded checks. *Observed*: behavior was seen in a recorded trial, without comparative testing. *Partial*: some steps were verified and others were blocked or not attempted. *Implemented*: an artifact exists and runs, but its effect on people has not been measured.
 
 ## 01 — Repairing agent-generated evidence
 
@@ -106,6 +108,49 @@ These are documented requirements, not demonstrated animation consistency. The n
 | Creative authority | Record which choices were human-selected, which were delegated and whether protected choices survived |
 
 No improvement percentage is reported until comparable runs have been executed with a recorded denominator, starting state and acceptance standard.
+
+## Methodologies
+
+- **Preserve history:** keep historical records intact and record corrections separately (01).
+- **Bind evidence to a revision:** a result counts only for the exact revision it was produced against (01, 03).
+- **Protect decisions, free the rest:** fix the human-selected elements and leave the remainder open to the delegate (02).
+- **Challenge the evaluator:** mutate protected inputs to confirm the checks fail when they should (02).
+- **Report boundaries:** state what was not established alongside what was (01-04).
+
+## Frameworks
+
+| Framework | Applied in |
+| --- | --- |
+| Evidence-binding validation with an unchanged pinned policy | 01 |
+| Constrained handoff with protected boundaries | 02 |
+| Byte and digest integrity check on a portable archive | 03 |
+| Counterbalanced A/B evaluation with separated metrics | 04 |
+
+## Improvement playbook: 11 strategies
+
+These are working practices drawn from the case studies, not measured results. Each is meant to be run as a loop: change one thing, check it against stated criteria, keep or revert, and record the outcome.
+
+| # | Strategy | Type | Loop |
+| --- | --- | --- | --- |
+| 1 | **Write the acceptance check before the prompt** | Strategy | Define pass/fail criteria, then prompt, then score, then revise the prompt only. |
+| 2 | **Change one variable per iteration** | Tip | Edit one instruction, one input, or one constraint at a time so any change in output has one cause. |
+| 3 | **Protect-and-free briefs** | Strategy | List the verbatim or fixed elements, then name what the delegate may invent. Re-check the fixed list each round (02). |
+| 4 | **Fresh-thread handoff test** | Loop | Give a new agent only the handoff. If it fails, the missing context goes into the handoff, not the chat. |
+| 5 | **Mutation testing of evaluators** | Loop | Deliberately break protected content and confirm the check fails. A check that cannot fail proves nothing (02). |
+| 6 | **Structured prompt feedback** | Prompt feedback | Give feedback as: kept / wrong / missing / next constraint. Avoid "make it better". |
+| 7 | **Evidence-to-revision binding** | Strategy | Record the revision, command and result together. Re-run after any change (01). |
+| 8 | **Supersede, never rewrite** | Tip | Add a correcting record that points at the old one and leave the original intact (01). |
+| 9 | **Digest-verified transfers** | Tip | Compare bytes or hashes after every handoff between tools (03). |
+| 10 | **Counterbalanced comparisons** | Loop | Alternate A-first and B-first when comparing two versions, and score outcomes separately (04). |
+| 11 | **Boundary log** | Loop | After each cycle, write down what was not established, and carry open items into the next cycle. |
+
+### One iteration
+
+1. State the goal and the acceptance check.
+2. Make one change.
+3. Run the check and record the result with its revision.
+4. Give structured feedback (kept / wrong / missing / next).
+5. Keep or revert, then update the boundary log.
 
 ## How I approach AI-assisted production
 
